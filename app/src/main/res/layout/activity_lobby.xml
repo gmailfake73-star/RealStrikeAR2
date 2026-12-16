@@ -4,20 +4,17 @@
     android:layout_height="match_parent"
     android:background="#0B0E14">
 
-    <!-- Background Artwork -->
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:scaleType="centerCrop"
         android:src="@drawable/menu_bg" />
 
-    <!-- Subtle Dark Gradient Overlay for Readability -->
     <View
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="#55000000" />
 
-    <!-- Top-Left Game Title -->
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -48,9 +45,8 @@
             android:letterSpacing="0.12" />
     </LinearLayout>
 
-    <!-- Left Column: SFG2-Style Menu Buttons -->
     <LinearLayout
-        android:layout_width="235dp"
+        android:layout_width="245dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center_vertical|start"
         android:layout_marginStart="24dp"
@@ -83,7 +79,7 @@
             android:id="@+id/btnOpenSettings"
             android:layout_width="match_parent"
             android:layout_height="46dp"
-            android:text="Settings (نام و تنظیمات)"
+            android:text="Settings (نام و نشانه‌گیر)"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
             android:textStyle="bold"
@@ -91,32 +87,29 @@
             android:layout_marginBottom="8dp" />
     </LinearLayout>
 
-    <!-- Bottom-Left Version -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|start"
         android:layout_margin="14dp"
-        android:text="Version 1.0 • Stage 1"
+        android:text="Version 2.0 • 9 Weapons + Body Scan"
         android:textColor="#FF9800"
         android:textSize="12sp"
         android:textStyle="bold" />
 
-    <!-- Bottom-Center Orange Armory / Shop Button -->
-    <Button
+    <ImageButton
         android:id="@+id/btnOpenArmoryPreview"
-        android:layout_width="64dp"
-        android:layout_height="48dp"
+        android:layout_width="60dp"
+        android:layout_height="52dp"
         android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="14dp"
-        android:text="🛒"
-        android:textSize="20sp"
-        android:backgroundTint="#FF9800"
-        android:textColor="#000000" />
+        android:layout_marginBottom="12dp"
+        android:background="#CC161D26"
+        android:padding="6dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/icon_cart" />
 
-    <!-- Right Panel: Player Profile & Stats -->
     <LinearLayout
-        android:layout_width="180dp"
+        android:layout_width="185dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center_vertical|end"
         android:layout_marginEnd="20dp"
@@ -138,7 +131,7 @@
             android:id="@+id/tvProfilePoints"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Points: 1200 $"
+            android:text="Starting Cash: $ 1500"
             android:textColor="#4CAF50"
             android:textSize="13sp"
             android:textStyle="bold"
@@ -148,12 +141,12 @@
             android:id="@+id/tvProfileKills"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Kills: 0  |  Deaths: 0"
+            android:text="Pose + Front/Back Scan"
             android:textColor="#CFD8DC"
-            android:textSize="12sp" />
+            android:textSize="11sp" />
     </LinearLayout>
 
-    <!-- OVERLAY 1: PLAYER NAME & SETTINGS POPUP -->
+    <!-- OVERLAY 1: PLAYER NAME & CROSSHAIR SETTINGS -->
     <FrameLayout
         android:id="@+id/settingsOverlay"
         android:layout_width="match_parent"
@@ -162,39 +155,80 @@
         android:visibility="gone">
 
         <LinearLayout
-            android:layout_width="360dp"
+            android:layout_width="400dp"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:background="#161D26"
-            android:padding="20dp"
+            android:padding="18dp"
             android:orientation="vertical">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="ورود بازیکن و تنظیمات"
+                android:text="ورود بازیکن و تنظیمات نشانه‌گیر"
                 android:textColor="#FF9800"
-                android:textSize="18sp"
+                android:textSize="17sp"
                 android:textStyle="bold"
                 android:gravity="center"
-                android:layout_marginBottom="12dp" />
+                android:layout_marginBottom="10dp" />
 
             <EditText
                 android:id="@+id/etPlayerName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="نام خود را وارد کنید (مثلاً Ali)"
+                android:hint="نام خود را وارد کنید"
                 android:text="Player"
                 android:textColor="#FFFFFF"
                 android:textColorHint="#78909C"
                 android:backgroundTint="#FF9800"
                 android:padding="10dp"
-                android:layout_marginBottom="14dp" />
+                android:layout_marginBottom="10dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="مدل نشانه‌گیر (Crosshair):"
+                android:textColor="#ECEFF1"
+                android:textSize="12sp"
+                android:layout_marginBottom="4dp" />
+
+            <RadioGroup
+                android:id="@+id/rgCrosshairStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="10dp">
+
+                <RadioButton
+                    android:id="@+id/rbCross1"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="پهن"
+                    android:textColor="#00E5FF"
+                    android:checked="true" />
+
+                <RadioButton
+                    android:id="@+id/rbCross2"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="باریک"
+                    android:textColor="#FFEB3B" />
+
+                <RadioButton
+                    android:id="@+id/rbCross3"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="دایره‌ای"
+                    android:textColor="#4CAF50" />
+            </RadioGroup>
 
             <Button
                 android:id="@+id/btnSaveSettings"
                 android:layout_width="match_parent"
-                android:layout_height="46dp"
+                android:layout_height="44dp"
                 android:text="ذخیره و ورود"
                 android:backgroundTint="#FF9800"
                 android:textColor="#000000"
@@ -202,7 +236,7 @@
         </LinearLayout>
     </FrameLayout>
 
-    <!-- OVERLAY 2: HOTSPOT / WI-FI MULTIPLAYER LOBBY -->
+    <!-- OVERLAY 2: HOTSPOT MULTIPLAYER LOBBY -->
     <FrameLayout
         android:id="@+id/multiplayerOverlay"
         android:layout_width="match_parent"
@@ -211,11 +245,11 @@
         android:visibility="gone">
 
         <ScrollView
-            android:layout_width="460dp"
+            android:layout_width="480dp"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:background="#161D26"
-            android:padding="18dp">
+            android:padding="16dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -227,21 +261,21 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:gravity="center_vertical"
-                    android:layout_marginBottom="10dp">
+                    android:layout_marginBottom="8dp">
 
                     <TextView
                         android:layout_width="0dp"
                         android:layout_weight="1"
                         android:layout_height="wrap_content"
-                        android:text="لابی هات‌اسپات و وای‌فای (LAN)"
+                        android:text="لابی هات‌اسپات و اسکن بازیکنان"
                         android:textColor="#FF9800"
-                        android:textSize="16sp"
+                        android:textSize="15sp"
                         android:textStyle="bold" />
 
                     <Button
                         android:id="@+id/btnCloseMultiplayer"
                         android:layout_width="wrap_content"
-                        android:layout_height="38dp"
+                        android:layout_height="36dp"
                         android:text="بستن"
                         android:backgroundTint="#37474F"
                         android:textColor="#FFFFFF" />
@@ -252,7 +286,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:layout_marginBottom="10dp">
+                    android:layout_marginBottom="8dp">
 
                     <RadioButton
                         android:id="@+id/rbTerrorist"
@@ -275,12 +309,12 @@
                 <Button
                     android:id="@+id/btnHostGame"
                     android:layout_width="match_parent"
-                    android:layout_height="44dp"
+                    android:layout_height="42dp"
                     android:text="ساخت سرور (Host) روی هات‌اسپات"
                     android:backgroundTint="#FF9800"
                     android:textColor="#000000"
                     android:textStyle="bold"
-                    android:layout_marginBottom="8dp" />
+                    android:layout_marginBottom="6dp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -301,7 +335,7 @@
                     <Button
                         android:id="@+id/btnJoinGame"
                         android:layout_width="wrap_content"
-                        android:layout_height="42dp"
+                        android:layout_height="40dp"
                         android:text="اتصال"
                         android:backgroundTint="#03A9F4"
                         android:textColor="#000000"
@@ -314,29 +348,48 @@
                     android:layout_height="wrap_content"
                     android:text="در حال جستجوی سرورهای هات‌اسپات..."
                     android:textColor="#80CBC4"
-                    android:textSize="12sp"
-                    android:layout_marginBottom="8dp" />
+                    android:textSize="11sp"
+                    android:layout_marginBottom="6dp" />
 
                 <TextView
                     android:id="@+id/tvPlayersList"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="60dp"
+                    android:minHeight="52dp"
                     android:background="#0D1218"
-                    android:padding="10dp"
+                    android:padding="8dp"
                     android:text="بازیکنان متصل اینجا نمایش داده می‌شوند"
                     android:textColor="#CFD8DC"
-                    android:layout_marginBottom="10dp" />
+                    android:layout_marginBottom="8dp" />
 
-                <Button
-                    android:id="@+id/btnStartMatch"
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:text="شروع مسابقه"
-                    android:backgroundTint="#4CAF50"
-                    android:textColor="#FFFFFF"
-                    android:textStyle="bold"
-                    android:enabled="false" />
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnScanPlayers"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="46dp"
+                        android:text="📸 اسکن جلو/عقب بازیکنان"
+                        android:backgroundTint="#0288D1"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:layout_marginEnd="6dp"
+                        android:enabled="false" />
+
+                    <Button
+                        android:id="@+id/btnStartMatch"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="46dp"
+                        android:text="شروع مسابقه"
+                        android:backgroundTint="#4CAF50"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:enabled="false" />
+                </LinearLayout>
             </LinearLayout>
         </ScrollView>
     </FrameLayout>

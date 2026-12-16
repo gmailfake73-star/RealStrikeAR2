@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0B0E14">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#151C26"
+        android:padding="12dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="اسکن تمام‌بدن بازیکنان (جلو و عقب)"
+                android:textColor="#FF9800"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="از جلو و پشت هر بازیکن عکس بگیر تا بازی بشناسدش"
+                android:textColor="#B0BEC5"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnScanDone"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="ذخیره و بازگشت"
+            android:backgroundTint="#4CAF50"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.camera.view.PreviewView
+            android:id="@+id/scanPreviewView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Full-body alignment frame -->
+        <View
+            android:layout_width="170dp"
+            android:layout_height="340dp"
+            android:layout_gravity="center"
+            android:background="#2200E5FF" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center|top"
+            android:layout_marginTop="24dp"
+            android:background="#AA000000"
+            android:padding="6dp"
+            android:text="کل بدن بازیکن را داخل کادر قرار بده"
+            android:textColor="#40C4FF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#151C26"
+        android:padding="12dp"
+        android:orientation="vertical">
+
+        <Spinner
+            android:id="@+id/spinnerPlayers"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:backgroundTint="#FF9800"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <Button
+                android:id="@+id/btnCaptureFront"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="48dp"
+                android:text="📸 عکس تمام‌بدن جلو"
+                android:backgroundTint="#03A9F4"
+                android:textColor="#000000"
+                android:textStyle="bold"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnCaptureBack"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="48dp"
+                android:text="📸 عکس تمام‌بدن عقب"
+                android:backgroundTint="#FF9800"
+                android:textColor="#000000"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvScannedSummary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="وضعیت اسکن: هنوز عکسی ثبت نشده"
+            android:textColor="#CFD8DC"
+            android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>

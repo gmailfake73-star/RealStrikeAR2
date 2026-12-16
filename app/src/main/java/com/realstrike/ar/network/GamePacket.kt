@@ -5,14 +5,11 @@ import org.json.JSONObject
 object PacketType {
     const val JOIN = "JOIN"
     const val PLAYER_LIST = "PLAYER_LIST"
+    const val PLAYER_SIGNATURES = "PLAYER_SIGNATURES"
     const val START_MATCH = "START_MATCH"
     const val HIT_CLAIM = "HIT_CLAIM"
     const val DAMAGE = "DAMAGE"
     const val KILL = "KILL"
-    const val BOMB_PLANT = "BOMB_PLANT"
-    const val BOMB_DEFUSE = "BOMB_DEFUSE"
-    const val BOMB_EXPLODE = "BOMB_EXPLODE"
-    const val FLASHBANG = "FLASHBANG"
     const val ROUND_RESET = "ROUND_RESET"
 }
 

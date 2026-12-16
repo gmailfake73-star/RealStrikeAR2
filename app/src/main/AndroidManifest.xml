@@ -27,6 +27,11 @@
         </activity>
 
         <activity
+            android:name=".ui.ScanPlayersActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
             android:name=".ui.GameActivity"
             android:exported="false"
             android:screenOrientation="landscape" />

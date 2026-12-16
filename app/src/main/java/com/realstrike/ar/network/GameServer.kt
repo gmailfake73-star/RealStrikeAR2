@@ -2,6 +2,7 @@ package com.realstrike.ar.network
 
 import android.util.Log
 import com.realstrike.ar.model.Player
+import com.realstrike.ar.model.ScanRegistry
 import com.realstrike.ar.model.Team
 import kotlinx.coroutines.*
 import org.json.JSONArray
@@ -23,7 +24,6 @@ object GameServer {
 
     var scoreT = 0
     var scoreCT = 0
-    var bombPlanted = false
 
     var onPlayersUpdated: ((List<Player>) -> Unit)? = null
 
@@ -76,31 +76,16 @@ object GameServer {
         }
     }
 
+    fun broadcastSignatures() {
+        val payload = JSONObject().put("signatures", ScanRegistry.toJsonArray())
+        broadcast(GamePacket(PacketType.PLAYER_SIGNATURES, "SERVER", payload))
+    }
+
     private fun processPacket(packet: GamePacket) {
         when (packet.type) {
-            PacketType.START_MATCH -> broadcast(packet)
-            PacketType.FLASHBANG -> broadcast(packet)
-            PacketType.BOMB_PLANT -> {
-                if (!bombPlanted) {
-                    bombPlanted = true
-                    broadcast(packet)
-                }
-            }
-            PacketType.BOMB_DEFUSE -> {
-                if (bombPlanted) {
-                    bombPlanted = false
-                    scoreCT++
-                    broadcast(packet)
-                    resetRound()
-                }
-            }
-            PacketType.BOMB_EXPLODE -> {
-                if (bombPlanted) {
-                    bombPlanted = false
-                    scoreT++
-                    broadcast(packet)
-                    resetRound()
-                }
+            PacketType.START_MATCH -> {
+                broadcastSignatures()
+                broadcast(packet)
             }
             PacketType.HIT_CLAIM -> {
                 val shooter = players[packet.senderId] ?: return
@@ -108,10 +93,18 @@ object GameServer {
                 val baseDamage = packet.payload.optInt("damage", 25)
                 val isHeadshot = packet.payload.optBoolean("headshot", false)
                 val weaponName = packet.payload.optString("weapon", "Gun")
+                val recognizedName = packet.payload.optString("targetName", "")
 
-                val target = players.values.firstOrNull { it.team != shooter.team && it.isAlive } ?: return
-                val finalDamage = if (target.armor > 0) (baseDamage * 0.75).toInt() else baseDamage
-                target.armor = (target.armor - (baseDamage * 0.25).toInt()).coerceAtLeast(0)
+                val target = if (recognizedName.isNotEmpty()) {
+                    players.values.firstOrNull {
+                        it.team != shooter.team && it.isAlive && recognizedName.startsWith(it.name)
+                    } ?: players.values.firstOrNull { it.team != shooter.team && it.isAlive }
+                } else {
+                    players.values.firstOrNull { it.team != shooter.team && it.isAlive }
+                } ?: return
+
+                val finalDamage = if (target.armor > 0) (baseDamage * 0.65).toInt() else baseDamage
+                target.armor = (target.armor - (baseDamage * 0.35).toInt()).coerceAtLeast(0)
                 target.hp = (target.hp - finalDamage).coerceAtLeast(0)
 
                 val dmgPayload = JSONObject().apply {
@@ -127,6 +120,7 @@ object GameServer {
                     target.deaths++
                     shooter.kills++
                     val killPayload = JSONObject().apply {
+                        put("killerId", shooter.id)
                         put("killerName", shooter.name)
                         put("victimName", target.name)
                         put("weapon", weaponName)
@@ -136,7 +130,7 @@ object GameServer {
 
                     val aliveT = players.values.count { it.team == Team.T && it.isAlive }
                     val aliveCT = players.values.count { it.team == Team.CT && it.isAlive }
-                    if (aliveT == 0 && !bombPlanted) {
+                    if (aliveT == 0) {
                         scoreCT++
                         resetRound()
                     } else if (aliveCT == 0) {
@@ -149,7 +143,6 @@ object GameServer {
     }
 
     private fun resetRound() {
-        bombPlanted = false
         players.values.forEach {
             it.hp = 100
             it.armor = 100
@@ -182,9 +175,7 @@ object GameServer {
         val line = packet.toJsonLine()
         clients.values.forEach { writer ->
             CoroutineScope(Dispatchers.IO).launch {
-                try {
-                    writer.println(line)
-                } catch (_: Exception) {}
+                try { writer.println(line) } catch (_: Exception) {}
             }
         }
     }

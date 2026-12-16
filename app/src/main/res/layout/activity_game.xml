@@ -4,19 +4,16 @@
     android:layout_height="match_parent"
     android:background="#000000">
 
-    <!-- Live CameraX Feed -->
     <androidx.camera.view.PreviewView
         android:id="@+id/previewView"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <!-- Tactical Crosshair, Target Hitboxes & Scope Overlay -->
     <com.realstrike.ar.ui.HudOverlayView
         android:id="@+id/hudOverlay"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <!-- Flashbang / Damage Fullscreen Effect -->
     <View
         android:id="@+id/screenEffectOverlay"
         android:layout_width="match_parent"
@@ -24,17 +21,67 @@
         android:background="#00FFFFFF"
         android:visibility="gone" />
 
-    <!-- Top Scoreboard & Bomb Timer -->
+    <!-- TOP-LEFT: Menu, Armor, HP, Money ($) -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_margin="10dp"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="4dp">
+
+            <Button
+                android:id="@+id/btnMenu"
+                android:layout_width="42dp"
+                android:layout_height="36dp"
+                android:text="☰"
+                android:textSize="14sp"
+                android:padding="0dp"
+                android:backgroundTint="#CC181E26"
+                android:textColor="#FF9800"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/tvMoney"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="$ 1500"
+                android:textColor="#4CAF50"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:shadowColor="#000000"
+                android:shadowRadius="4" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvHealthArmor"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🛡 100   ❤ 100"
+            android:textColor="#FF5252"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:background="#66000000"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="2dp" />
+    </LinearLayout>
+
+    <!-- TOP-CENTER: Scoreboard -->
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="top|center_horizontal"
         android:layout_marginTop="10dp"
-        android:background="#990F141A"
-        android:paddingHorizontal="16dp"
-        android:paddingVertical="6dp"
-        android:orientation="horizontal"
-        android:gravity="center">
+        android:background="#880F141A"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="4dp"
+        android:orientation="horizontal">
 
         <TextView
             android:id="@+id/tvScoreT"
@@ -42,17 +89,14 @@
             android:layout_height="wrap_content"
             android:text="T: 0"
             android:textColor="#FFAB40"
-            android:textSize="18sp"
+            android:textSize="16sp"
             android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/tvRoundTimer"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="  |  02:00  |  "
-            android:textColor="#FFFFFF"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:text="  |  "
+            android:textColor="#FFFFFF" />
 
         <TextView
             android:id="@+id/tvScoreCT"
@@ -60,68 +104,109 @@
             android:layout_height="wrap_content"
             android:text="CT: 0"
             android:textColor="#40C4FF"
-            android:textSize="18sp"
+            android:textSize="16sp"
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Kill Feed Top-Right -->
-    <TextView
-        android:id="@+id/tvKillFeed"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="top|end"
-        android:layout_margin="12dp"
-        android:background="#66000000"
-        android:padding="8dp"
-        android:text=""
-        android:textColor="#FFEB3B"
-        android:textSize="12sp" />
-
-    <!-- Bomb Status Banner -->
-    <TextView
-        android:id="@+id/tvBombBanner"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="top|start"
-        android:layout_margin="12dp"
-        android:background="#AA880000"
-        android:padding="8dp"
-        android:text="C4 PLANTED: 45s"
-        android:textColor="#FFFFFF"
-        android:textStyle="bold"
-        android:visibility="gone" />
-
-    <!-- Bottom-Left: HP, Armor & Weapon Info -->
+    <!-- TOP-RIGHT: Compact Horizontal Strip of Owned Items (Weapons + Medkit) + Ammo -->
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="bottom|start"
-        android:layout_margin="14dp"
-        android:background="#990F141A"
-        android:padding="10dp"
-        android:orientation="vertical">
+        android:layout_gravity="top|end"
+        android:layout_margin="10dp"
+        android:orientation="vertical"
+        android:gravity="end">
 
-        <TextView
-            android:id="@+id/tvHealthArmor"
+        <LinearLayout
+            android:id="@+id/topRightItemsStrip"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="HP: 100  |  ARMOR: 100"
-            android:textColor="#4CAF50"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:layout_height="38dp"
+            android:orientation="horizontal"
+            android:background="#770F141A"
+            android:padding="3dp"
+            android:gravity="center_vertical" />
 
         <TextView
             android:id="@+id/tvWeaponAmmo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="AK-47  [30 / 90]"
-            android:textColor="#FF9800"
-            android:textSize="15sp"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
             android:textStyle="bold"
+            android:shadowColor="#000000"
+            android:shadowRadius="4"
+            android:layout_marginTop="2dp" />
+
+        <TextView
+            android:id="@+id/tvKillFeed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textColor="#FFEB3B"
+            android:textSize="11sp"
             android:layout_marginTop="4dp" />
     </LinearLayout>
 
-    <!-- Bottom-Right: Action Controls -->
+    <!-- LEFT SIDE: Cart Button & Left Fire -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical|start"
+        android:layout_marginStart="14dp"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <ImageButton
+            android:id="@+id/btnOpenCart"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="#AA161D26"
+            android:padding="6dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/icon_cart"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnFireLeft"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:text="⌖"
+            android:textSize="22sp"
+            android:backgroundTint="#88FF9800"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+    <!-- BOTTOM-LEFT: Medkit Quick Use & Reset Aim -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_margin="14dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnUseMedkit"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:text="+ جان (0)"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:backgroundTint="#2E7D32"
+            android:textColor="#FFFFFF"
+            android:layout_marginEnd="6dp" />
+
+        <Button
+            android:id="@+id/btnCenterAim"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:text="وسط نشانه"
+            android:textSize="11sp"
+            android:backgroundTint="#37474F"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+    <!-- RIGHT SIDE: Scope, Reload, Fire -->
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -137,70 +222,111 @@
             android:layout_marginBottom="8dp">
 
             <Button
-                android:id="@+id/btnFlashbang"
-                android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:text="FLASH (1)"
-                android:textSize="11sp"
-                android:backgroundTint="#CFD8DC"
-                android:textColor="#000000"
-                android:layout_marginEnd="6dp" />
-
-            <Button
-                android:id="@+id/btnSwitchWeapon"
-                android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:text="تغییر تفنگ"
-                android:textSize="11sp"
-                android:backgroundTint="#37474F"
-                android:textColor="#FFFFFF"
-                android:layout_marginEnd="6dp" />
-
-            <Button
                 android:id="@+id/btnScope"
                 android:layout_width="wrap_content"
                 android:layout_height="40dp"
-                android:text="زوم (2x)"
+                android:text="زوم 2.5x"
                 android:textSize="11sp"
                 android:backgroundTint="#0277BD"
-                android:textColor="#FFFFFF" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-
-            <Button
-                android:id="@+id/btnBombAction"
-                android:layout_width="wrap_content"
-                android:layout_height="52dp"
-                android:text="PLANT C4"
-                android:backgroundTint="#D32F2F"
                 android:textColor="#FFFFFF"
-                android:textStyle="bold"
-                android:layout_marginEnd="8dp" />
+                android:layout_marginEnd="6dp" />
 
             <Button
                 android:id="@+id/btnReload"
                 android:layout_width="wrap_content"
-                android:layout_height="52dp"
-                android:text="خشاب"
+                android:layout_height="40dp"
+                android:text="خشاب ↻"
+                android:textSize="12sp"
                 android:backgroundTint="#455A64"
-                android:textColor="#FFFFFF"
-                android:layout_marginEnd="8dp" />
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnFire"
+            android:layout_width="96dp"
+            android:layout_height="68dp"
+            android:text="FIRE"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:backgroundTint="#CCFF9800"
+            android:textColor="#000000" />
+    </LinearLayout>
+
+    <!-- SHOPPING CART / ARMORY OVERLAY -->
+    <FrameLayout
+        android:id="@+id/armoryOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#DD000000"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="560dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:layout_margin="16dp"
+            android:background="#151C26"
+            android:padding="14dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="سبد خرید (دابل‌کلیک یا دکمه خرید)"
+                    android:textColor="#FF9800"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvShopMoney"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="پول شما: $ 1500"
+                    android:textColor="#4CAF50"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:layout_marginEnd="12dp" />
+
+                <Button
+                    android:id="@+id/btnCloseShop"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:text="بستن"
+                    android:backgroundTint="#37474F"
+                    android:textColor="#FFFFFF" />
+            </LinearLayout>
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+                <GridLayout
+                    android:id="@+id/shopGrid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:columnCount="3"
+                    android:alignmentMode="alignMargins" />
+            </ScrollView>
 
             <Button
-                android:id="@+id/btnFire"
-                android:layout_width="110dp"
-                android:layout_height="68dp"
-                android:text="FIRE"
-                android:textSize="18sp"
+                android:id="@+id/btnBuySelected"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:text="خرید / تجهیز آیتم انتخاب‌شده"
+                android:backgroundTint="#4CAF50"
+                android:textColor="#FFFFFF"
                 android:textStyle="bold"
-                android:backgroundTint="#FF9800"
-                android:textColor="#000000" />
+                android:layout_marginTop="6dp" />
         </LinearLayout>
-    </LinearLayout>
+    </FrameLayout>
 
 </FrameLayout>
