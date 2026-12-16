@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0E14">
+
+    <!-- Background Artwork -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/menu_bg" />
+
+    <!-- Subtle Dark Gradient Overlay for Readability -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#55000000" />
+
+    <!-- Top-Left Game Title -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="16dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="REALSTRIKE"
+            android:textColor="#FF9800"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:shadowColor="#000000"
+            android:shadowDx="2"
+            android:shadowDy="2"
+            android:shadowRadius="6" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="AR TACTICAL GROUP"
+            android:textColor="#E0E0E0"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.12" />
+    </LinearLayout>
+
+    <!-- Left Column: SFG2-Style Menu Buttons -->
+    <LinearLayout
+        android:layout_width="235dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical|start"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="24dp"
+        android:orientation="vertical">
+
+        <Button
+            android:id="@+id/btnOpenMultiplayer"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:text="Multiplayer (هات‌اسپات)"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:backgroundTint="#CC181E26"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnSoloPractice"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:text="New Game (تمرین تکی)"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:backgroundTint="#CC181E26"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnOpenSettings"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:text="Settings (نام و تنظیمات)"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:backgroundTint="#CC181E26"
+            android:layout_marginBottom="8dp" />
+    </LinearLayout>
+
+    <!-- Bottom-Left Version -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_margin="14dp"
+        android:text="Version 1.0 • Stage 1"
+        android:textColor="#FF9800"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <!-- Bottom-Center Orange Armory / Shop Button -->
+    <Button
+        android:id="@+id/btnOpenArmoryPreview"
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="14dp"
+        android:text="🛒"
+        android:textSize="20sp"
+        android:backgroundTint="#FF9800"
+        android:textColor="#000000" />
+
+    <!-- Right Panel: Player Profile & Stats -->
+    <LinearLayout
+        android:layout_width="180dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical|end"
+        android:layout_marginEnd="20dp"
+        android:background="#CC12171F"
+        android:padding="14dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvProfileName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Player: Ali"
+            android:textColor="#40C4FF"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tvProfilePoints"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Points: 1200 $"
+            android:textColor="#4CAF50"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:id="@+id/tvProfileKills"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Kills: 0  |  Deaths: 0"
+            android:textColor="#CFD8DC"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- OVERLAY 1: PLAYER NAME & SETTINGS POPUP -->
+    <FrameLayout
+        android:id="@+id/settingsOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#CC000000"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="360dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="#161D26"
+            android:padding="20dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ورود بازیکن و تنظیمات"
+                android:textColor="#FF9800"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:layout_marginBottom="12dp" />
+
+            <EditText
+                android:id="@+id/etPlayerName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="نام خود را وارد کنید (مثلاً Ali)"
+                android:text="Player"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#78909C"
+                android:backgroundTint="#FF9800"
+                android:padding="10dp"
+                android:layout_marginBottom="14dp" />
+
+            <Button
+                android:id="@+id/btnSaveSettings"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:text="ذخیره و ورود"
+                android:backgroundTint="#FF9800"
+                android:textColor="#000000"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- OVERLAY 2: HOTSPOT / WI-FI MULTIPLAYER LOBBY -->
+    <FrameLayout
+        android:id="@+id/multiplayerOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#DD000000"
+        android:visibility="gone">
+
+        <ScrollView
+            android:layout_width="460dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="#161D26"
+            android:padding="18dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="10dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="لابی هات‌اسپات و وای‌فای (LAN)"
+                        android:textColor="#FF9800"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnCloseMultiplayer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:text="بستن"
+                        android:backgroundTint="#37474F"
+                        android:textColor="#FFFFFF" />
+                </LinearLayout>
+
+                <RadioGroup
+                    android:id="@+id/rgTeam"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="10dp">
+
+                    <RadioButton
+                        android:id="@+id/rbTerrorist"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Terrorist (T)"
+                        android:textColor="#FFAB40"
+                        android:checked="true" />
+
+                    <RadioButton
+                        android:id="@+id/rbCounter"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Counter-T (CT)"
+                        android:textColor="#40C4FF" />
+                </RadioGroup>
+
+                <Button
+                    android:id="@+id/btnHostGame"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:text="ساخت سرور (Host) روی هات‌اسپات"
+                    android:backgroundTint="#FF9800"
+                    android:textColor="#000000"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="6dp">
+
+                    <EditText
+                        android:id="@+id/etHostIp"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:hint="IP میزبان (خودکار یا 192.168.43.1)"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#78909C"
+                        android:backgroundTint="#03A9F4" />
+
+                    <Button
+                        android:id="@+id/btnJoinGame"
+                        android:layout_width="wrap_content"
+                        android:layout_height="42dp"
+                        android:text="اتصال"
+                        android:backgroundTint="#03A9F4"
+                        android:textColor="#000000"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvDiscoveryStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="در حال جستجوی سرورهای هات‌اسپات..."
+                    android:textColor="#80CBC4"
+                    android:textSize="12sp"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:id="@+id/tvPlayersList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="60dp"
+                    android:background="#0D1218"
+                    android:padding="10dp"
+                    android:text="بازیکنان متصل اینجا نمایش داده می‌شوند"
+                    android:textColor="#CFD8DC"
+                    android:layout_marginBottom="10dp" />
+
+                <Button
+                    android:id="@+id/btnStartMatch"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="شروع مسابقه"
+                    android:backgroundTint="#4CAF50"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:enabled="false" />
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+
+</FrameLayout>

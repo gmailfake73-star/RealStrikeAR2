@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.RealStrikeAR" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#FF9800</item>
+        <item name="colorSecondary">#03A9F4</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>

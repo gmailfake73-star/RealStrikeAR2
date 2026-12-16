@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <!-- Live CameraX Feed -->
+    <androidx.camera.view.PreviewView
+        android:id="@+id/previewView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Tactical Crosshair, Target Hitboxes & Scope Overlay -->
+    <com.realstrike.ar.ui.HudOverlayView
+        android:id="@+id/hudOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Flashbang / Damage Fullscreen Effect -->
+    <View
+        android:id="@+id/screenEffectOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#00FFFFFF"
+        android:visibility="gone" />
+
+    <!-- Top Scoreboard & Bomb Timer -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="10dp"
+        android:background="#990F141A"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="6dp"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <TextView
+            android:id="@+id/tvScoreT"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="T: 0"
+            android:textColor="#FFAB40"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvRoundTimer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="  |  02:00  |  "
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvScoreCT"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CT: 0"
+            android:textColor="#40C4FF"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Kill Feed Top-Right -->
+    <TextView
+        android:id="@+id/tvKillFeed"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_margin="12dp"
+        android:background="#66000000"
+        android:padding="8dp"
+        android:text=""
+        android:textColor="#FFEB3B"
+        android:textSize="12sp" />
+
+    <!-- Bomb Status Banner -->
+    <TextView
+        android:id="@+id/tvBombBanner"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_margin="12dp"
+        android:background="#AA880000"
+        android:padding="8dp"
+        android:text="C4 PLANTED: 45s"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <!-- Bottom-Left: HP, Armor & Weapon Info -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_margin="14dp"
+        android:background="#990F141A"
+        android:padding="10dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvHealthArmor"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="HP: 100  |  ARMOR: 100"
+            android:textColor="#4CAF50"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvWeaponAmmo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="AK-47  [30 / 90]"
+            android:textColor="#FF9800"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:layout_marginTop="4dp" />
+    </LinearLayout>
+
+    <!-- Bottom-Right: Action Controls -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="14dp"
+        android:orientation="vertical"
+        android:gravity="end">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <Button
+                android:id="@+id/btnFlashbang"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="FLASH (1)"
+                android:textSize="11sp"
+                android:backgroundTint="#CFD8DC"
+                android:textColor="#000000"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnSwitchWeapon"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="تغییر تفنگ"
+                android:textSize="11sp"
+                android:backgroundTint="#37474F"
+                android:textColor="#FFFFFF"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnScope"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="زوم (2x)"
+                android:textSize="11sp"
+                android:backgroundTint="#0277BD"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <Button
+                android:id="@+id/btnBombAction"
+                android:layout_width="wrap_content"
+                android:layout_height="52dp"
+                android:text="PLANT C4"
+                android:backgroundTint="#D32F2F"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/btnReload"
+                android:layout_width="wrap_content"
+                android:layout_height="52dp"
+                android:text="خشاب"
+                android:backgroundTint="#455A64"
+                android:textColor="#FFFFFF"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/btnFire"
+                android:layout_width="110dp"
+                android:layout_height="68dp"
+                android:text="FIRE"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:backgroundTint="#FF9800"
+                android:textColor="#000000" />
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>
